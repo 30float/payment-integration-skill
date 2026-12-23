@@ -1,7 +1,7 @@
 ---
 name: payment-integration-skill
 description: Plan and implement Stripe subscription billing for Next.js SaaS apps using Checkout, Customer Portal, webhooks, and app-side entitlement sync.
-version: 0.1.1
+version: 0.1.2
 author: 30float
 license: MIT
 tags: [payments, stripe, billing, nextjs, saas, ai-agents]
@@ -135,10 +135,13 @@ When implementation is approved:
 After implementation, verify:
 - checkout session creation
 - return flow wiring
-- webhook signature verification
+- webhook signature verification against the raw request body
 - customer/subscription sync into local state
 - billing portal session creation
 - entitlement unlock and downgrade behavior
+- rejection of unauthenticated checkout/portal requests
+- rejection of client-supplied price or amount values
+- safe handling of duplicate webhook deliveries
 
 Use `templates/verification-checklist.md` as the default verification structure.
 
@@ -204,13 +207,24 @@ Do not rely on redirect success pages as proof of billing state.
 ### Keep plan/price configuration centralized
 Avoid scattering Stripe IDs across random files. Use one clear mapping layer or config surface.
 
+The client may send a plan key. The server must resolve the Stripe price ID from that mapping. Never trust a client-supplied price ID, amount, or currency.
+
+### Build redirect URLs on the server
+Construct Checkout `success_url` / `cancel_url` and Customer Portal `return_url` from a trusted application origin. Do not accept arbitrary redirect URLs from the client.
+
 ## Safety rules
+
+Follow [`references/stripe-security.md`](./references/stripe-security.md) for the full Stripe security rules.
 
 ### Never
 - expose secrets in code, docs, or output
 - hardcode API keys or signing secrets
+- put Stripe secret keys in `NEXT_PUBLIC_*` or other client-visible config
 - trust client-only billing state for entitlements
 - treat a successful redirect as subscription truth
+- trust a client-supplied price, amount, or currency when creating a Checkout Session
+- accept client-supplied success, cancel, or portal return URLs
+- verify webhooks against a parsed-and-reserialized body instead of the raw request body
 - silently replace existing billing logic without calling it out
 - introduce destructive schema changes without explanation and approval
 
@@ -220,6 +234,10 @@ Avoid scattering Stripe IDs across random files. Use one clear mapping layer or 
 - explain limitations clearly when the request leaves V1 scope
 - keep entitlement logic explicit and reviewable
 - prefer server-side checks for premium access
+- require authentication before creating Checkout or Customer Portal sessions
+- verify webhook signatures with the official Stripe library and the raw request body
+- process webhook events idempotently so Stripe retries cannot double-apply access changes
+- keep secret keys and webhook signing secrets in server environment variables
 
 ## Required outputs
 
@@ -247,6 +265,7 @@ Also produce:
 
 Use the linked materials in this repository to guide behavior:
 - `references/stripe-default-architecture.md`
+- `references/stripe-security.md`
 - `references/billing-data-model.md`
 - `references/webhook-truth-model.md`
 - `references/entitlement-design.md`

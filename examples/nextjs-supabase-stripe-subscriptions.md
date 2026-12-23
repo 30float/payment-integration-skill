@@ -18,8 +18,11 @@ A Next.js SaaS app uses Supabase Auth and Postgres. The app has user accounts, n
 - recommend **user-based billing**
 - use **Stripe Checkout** for plan acquisition
 - use **Stripe Customer Portal** for self-serve billing management
+- create Checkout and Portal sessions only on authenticated server endpoints
+- resolve monthly/yearly price IDs on the server; do not trust a client-supplied amount
 - sync Stripe customer/subscription state into user-owned billing fields or a user billing table
 - gate Pro features using app-side entitlement state
+- verify webhook signatures against the raw request body and handle duplicate events safely
 
 ## Key questions to ask
 

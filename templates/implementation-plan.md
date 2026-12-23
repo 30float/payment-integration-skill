@@ -16,10 +16,16 @@
 - Billing/settings location:
 - Checkout session creation endpoint/action:
 - Customer Portal session endpoint/action:
+- Auth and role checks for those endpoints:
+- Server-side plan key to price ID mapping:
+- Trusted success / cancel / portal return URLs:
 - Webhook endpoint:
+- Raw-body signature verification approach:
+- Idempotent event handling approach:
 
 ## 4. Configuration
 - Required env vars:
+- Confirmation that secret keys are server-only:
 - Centralized plan/price config:
 - Test vs production considerations:
 

@@ -17,7 +17,7 @@ V1 focuses on:
 Helpful contributions include:
 - better examples for supported V1 scenarios
 - clearer guidance for billing data modeling
-- stronger webhook and entitlement safety guidance
+- stronger webhook, entitlement, and Stripe security guidance
 - fixes to ambiguous or weak intake questions
 - better templates for planning, dashboard setup, and verification
 - issue reports where the skill makes a bad billing recommendation inside V1 scope
@@ -49,6 +49,8 @@ Keep docs:
 - honest about scope limits
 
 Avoid hype, vague AI language, and promises the skill cannot back up.
+
+Never commit secrets, `.env` files, or realistic live Stripe keys. Run `bash scripts/check.sh` before opening a PR. Do not push directly to `main`.
 
 ## Opening issues
 
