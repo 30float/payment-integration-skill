@@ -91,9 +91,11 @@ That default path is not the only valid one, but it is a strong default for gett
 
 - `AGENT_GUIDE.md` — neutral entrypoint for agent ecosystems that do not think in terms of skills
 - `SKILL.md` — installable skill entrypoint for platforms that support skill-style packaging
-- `references/` — architecture, modeling, and safety guidance
+- `AGENTS.md` — instructions for agents changing this repository
+- `references/` — architecture, modeling, webhook, entitlement, and Stripe security guidance
 - `templates/` — structured intake, planning, dashboard, and verification templates
 - `examples/` — sample scenarios and agent interaction patterns
+- `scripts/check.sh` — deterministic secret, guardrail, and guidance checks
 - `ROADMAP.md` — future scope and expansion areas
 - `CONTRIBUTING.md` — contribution boundaries and quality expectations
 
@@ -125,11 +127,15 @@ The skill prefers:
 - webhook-driven billing truth
 - explicit app-side entitlement state
 - environment variables for secrets
+- server-side price resolution
+- authenticated Checkout and Customer Portal session creation
 - plan-first execution
 - minimal custom payment UI where hosted Stripe flows are sufficient
 - preserving the app's existing auth and data model unless a change is justified
 
-It should **not** encourage agents to treat a successful redirect as proof of payment, hardcode secrets, or silently bulldoze existing billing logic.
+It should **not** encourage agents to treat a successful redirect as proof of payment, trust client-supplied prices or amounts, skip webhook signature verification, hardcode secrets, or silently bulldoze existing billing logic.
+
+See [`references/stripe-security.md`](./references/stripe-security.md) for the mandatory Stripe security rules.
 
 ## Roadmap
 

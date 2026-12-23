@@ -16,6 +16,9 @@
 - Why:
 - Default Stripe flow: Checkout / Customer Portal / webhooks
 - Why:
+- Checkout/Portal auth and role checks:
+- Server-side price mapping:
+- Trusted redirect / return URL origin:
 
 ## Data model direction
 - Where customer state should live:

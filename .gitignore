@@ -1,0 +1,31 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials.json
+service-account*.json
+*-credentials.json
+
+# Local tooling
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Dependency and build artifacts (this repo is docs-only today)
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc

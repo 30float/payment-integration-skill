@@ -18,6 +18,8 @@ Got it. I recommend a workspace-based Stripe subscription architecture using:
 - Stripe Customer Portal for billing management
 - a workspace-owned Stripe customer/subscription record
 - webhook-driven sync into your app database
+- authenticated, role-checked Checkout and Portal endpoints
+- server-side price resolution
 - workspace-level entitlement checks for premium features
 
 Next I would produce an implementation plan covering the data model, checkout route, billing portal route, webhook endpoint, entitlement checks, env vars, and Stripe dashboard setup before touching code.

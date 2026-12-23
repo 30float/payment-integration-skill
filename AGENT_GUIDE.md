@@ -24,6 +24,7 @@ That file defines:
 - planning requirements before implementation
 - verification and rollout expectations
 - safety boundaries
+- Stripe security rules in `references/stripe-security.md`
 
 ## How to use this repo
 

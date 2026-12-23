@@ -17,6 +17,7 @@ A Next.js app has workspaces, workspace members, and owner/admin roles. Premium 
 - recommend **workspace-based billing**
 - attach Stripe customer/subscription state to the workspace or a workspace-owned billing record
 - allow billing management only for workspace owners/admins
+- create Checkout and Portal sessions only after authenticating the user and checking that role
 - apply premium entitlements across workspace members according to workspace billing state
 
 ## Key caution
